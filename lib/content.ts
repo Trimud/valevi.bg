@@ -3,21 +3,36 @@ export type Locale = "bg" | "en";
 const bg = {
   path: "/",
   brand: "Вълеви Акаунтинг",
-  tagline: "Счетоводство и консултации",
+  tagline: "Счетоводство и консултации за фирми в София",
   title: "Вълеви Акаунтинг, счетоводство и консултации в София",
   description:
     "Вълеви Акаунтинг води счетоводството на фирми и консултира собствениците им. Офис в София.",
   skip: "Към съдържанието",
-  home: "Вълеви Акаунтинг, към началото",
-  otherLanguage: "English",
-  headline: "Вашето счетоводство\u00a0- подредено и обяснено",
-  lead: "Водим счетоводството на вашата фирма и отговаряме на въпросите ви, преди да решите.",
+  otherLanguage: { short: "EN", full: "English" },
+  headline: ["Вашето счетоводство\u00a0-", "подредено и обяснено"],
+  lead: [
+    "Водим счетоводството на вашата фирма",
+    "и отговаряме на въпросите ви, преди да решите.",
+  ],
   action: "Уговорете среща",
   contents: "Съдържание",
-  chapter: "глава",
-  heroAlt:
-    "Подредени папки с документи и чаша кафе на бюро до прозорец",
+  flow: {
+    in: ["Фактура", "Договор", "Банка", "Болничен", "Касова бележка"],
+    out: ["ДДС", "Ведомост", "Отчет", "Декларация", "Годишно приключване"],
+  },
+  year: {
+    title: "Вашата счетоводна година",
+    months: ["яну", "фев", "мар", "апр", "май", "юни", "юли", "авг", "сеп", "окт", "ное", "дек"],
+    items: [
+      { name: "Осчетоводяване", when: "всеки месец", turn: "monthly", delay: 1.4 },
+      { name: "Заплати и осигуровки", when: "всеки месец", turn: "monthly", delay: 2.2 },
+      { name: "ДДС", when: "всеки месец", turn: "monthly", delay: 3 },
+      { name: "Данъчна декларация", when: "до 30 юни", turn: "t-jun", delay: 6.6 },
+      { name: "Финансов отчет", when: "до 30 септември", turn: "t-sep", delay: 10.4 },
+    ],
+  },
   services: {
+    nav: "Услуги",
     title: "Какво поемаме",
     note: "Повечето работа се повтаря всеки месец. Останалото идва веднъж в годината или когато фирмата се променя.",
     items: [
@@ -54,6 +69,7 @@ const bg = {
     alt: "Ръце с химикалка над документ на дървена маса",
   },
   questions: {
+    nav: "Въпроси",
     title: "Какво питат собствениците",
     items: [
       {
@@ -75,7 +91,9 @@ const bg = {
     ],
   },
   meeting: {
+    nav: "Контакти",
     title: "Първа среща",
+    alt: "Улица в центъра на София",
     bring: [
       "Вземете последния си годишен отчет, ако имате.",
       "Донесете договора или решението, което обмисляте.",
@@ -94,26 +112,41 @@ const bg = {
       hours: "[дни и часове]",
     },
   },
-  eik: "ЕИК",
 };
 
 const en: typeof bg = {
   path: "/en",
   brand: "Valevi Accounting",
-  tagline: "Accounting & Consulting",
+  tagline: "Accounting and consulting for companies in Sofia",
   title: "Valevi Accounting, bookkeeping and consulting in Sofia",
   description:
     "Valevi Accounting keeps companies’ accounts and advises their owners. Office in Sofia.",
   skip: "Skip to content",
-  home: "Valevi Accounting, back to the start",
-  otherLanguage: "Български",
-  headline: "Your accounting, in\u00a0order and explained",
-  lead: "We keep your company’s accounts and answer your questions before you decide.",
+  otherLanguage: { short: "БГ", full: "Български" },
+  headline: ["Your accounting,", "in\u00a0order and explained"],
+  lead: [
+    "We keep your company’s accounts",
+    "and answer your questions before you decide.",
+  ],
   action: "Arrange a meeting",
   contents: "Contents",
-  chapter: "chapter",
-  heroAlt: "A stack of document binders and a cup of coffee on a desk by a window",
+  flow: {
+    in: ["Invoice", "Contract", "Bank", "Sick note", "Receipt"],
+    out: ["VAT", "Payslip", "Report", "Tax return", "Year-end closing"],
+  },
+  year: {
+    title: "Your accounting year",
+    months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    items: [
+      { name: "Bookkeeping", when: "every month", turn: "monthly", delay: 1.4 },
+      { name: "Payroll and social security", when: "every month", turn: "monthly", delay: 2.2 },
+      { name: "VAT", when: "every month", turn: "monthly", delay: 3 },
+      { name: "Tax return", when: "by 30 June", turn: "t-jun", delay: 6.6 },
+      { name: "Financial statements", when: "by 30 September", turn: "t-sep", delay: 10.4 },
+    ],
+  },
   services: {
+    nav: "Services",
     title: "What we take on",
     note: "Most of the work repeats every month. The rest comes once a year, or when the company changes.",
     items: [
@@ -150,6 +183,7 @@ const en: typeof bg = {
     alt: "Hands holding a pen over a document on a wooden table",
   },
   questions: {
+    nav: "Questions",
     title: "What owners ask us",
     items: [
       {
@@ -171,7 +205,9 @@ const en: typeof bg = {
     ],
   },
   meeting: {
+    nav: "Contact",
     title: "First meeting",
+    alt: "A street in the centre of Sofia",
     bring: [
       "Bring your latest annual report, if you have one.",
       "Bring the contract or decision you are considering.",
@@ -190,7 +226,6 @@ const en: typeof bg = {
       hours: "[days and hours]",
     },
   },
-  eik: "Company number (ЕИК)",
 };
 
 export const content = { bg, en };

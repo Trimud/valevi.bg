@@ -1,7 +1,6 @@
-import { Piazzolla } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 
-export const piazzolla = Piazzolla({
+export const interTight = Inter_Tight({
   subsets: ["cyrillic", "latin"],
-  axes: ["opsz"],
-  variable: "--font-piazzolla",
+  variable: "--font-inter-tight",
 });
